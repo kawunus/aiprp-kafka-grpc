@@ -1,0 +1,16 @@
+syntax = "proto3";
+package calc;
+option java_multiple_files = true;
+service Calculator {
+  rpc GetResult (TaskId) returns (TaskResult);
+}
+message TaskId { string id = 1; }
+message TaskResult {
+  string id = 1;
+  string expression = 2;
+  double result = 3;
+  string status = 4;
+  string error = 5;
+  int32 partition = 6;
+  int64 offset = 7;
+}

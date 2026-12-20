@@ -1,0 +1,14 @@
+50052 assigned [calc-tasks-2]
+Consumed ce8e3d20-b14f-47eb-932d-a9f908ec0fbf partition=2 offset=1 COMPLETED 4.0
+Offset committed
+Consumed a36aa2da-5389-487a-a744-3e3119bcc891 partition=2 offset=2 COMPLETED 6.0
+Offset committed
+Consumed b7c1e824-28c7-4605-99a7-611d3df0f472 partition=2 offset=3 COMPLETED 8.0
+Offset committed
+Consumed deebede4-e263-4c5e-af50-3decfbe3b186 partition=2 offset=4 COMPLETED 10.0
+Offset committed
+Consumed 517f4148-909c-492e-b6e3-8bb333e2bad6 partition=2 offset=5 COMPLETED 12.0
+Offset committed
+Consumed f049664f-f335-483f-a8ca-77add49ea2a7 partition=2 offset=6 COMPLETED 13.0
+Offset committed
+50052 revoked [calc-tasks-2]

@@ -1,0 +1,42 @@
+50051 assigned [calc-tasks-0, calc-tasks-1, calc-tasks-2]
+Consumed 5b690fd3-0518-4298-93d7-bd19eeb04906 partition=1 offset=0 COMPLETED 30.0
+Offset committed
+Consumed ae6b69c5-914f-4bf3-bf0b-264da7d020ad partition=2 offset=0 COMPLETED 10.0
+Offset committed
+Consumed 62b7eba9-5feb-47d9-aaf7-d4598538afd2 partition=0 offset=0 ERROR Division by zero
+Offset committed
+50051 revoked [calc-tasks-0, calc-tasks-1, calc-tasks-2]
+50051 assigned [calc-tasks-0, calc-tasks-1]
+Consumed ca5413a4-8f0c-4088-a3f8-0bbef5d2c404 partition=0 offset=1 COMPLETED 1.0
+Offset committed
+Consumed 84990898-6233-45f3-b2d8-a3d6f7b9e730 partition=1 offset=1 COMPLETED 2.0
+Offset committed
+Consumed ea09bc54-d3ad-4ea0-acdb-cc6feb969738 partition=0 offset=2 COMPLETED 3.0
+Offset committed
+Consumed 46dabc15-1240-447c-9941-8d4f30623324 partition=0 offset=3 COMPLETED 5.0
+Offset committed
+Consumed 8348f737-1254-4c7c-a3bb-a00d0e239324 partition=1 offset=2 COMPLETED 7.0
+Offset committed
+Consumed e38bdc6d-c3d4-4bd8-9304-ed79edbbbff3 partition=1 offset=3 COMPLETED 9.0
+Offset committed
+Consumed 50777770-1d7d-42d2-82ff-2c56d3862678 partition=1 offset=4 COMPLETED 11.0
+Offset committed
+Consumed 767df312-2b37-44d3-b615-41a58b5056ce partition=1 offset=5 COMPLETED 14.0
+Offset committed
+Consumed 4002a963-7a55-48ed-aea0-b80882610f59 partition=0 offset=4 COMPLETED 15.0
+Offset committed
+Consumed 119acd5c-2211-4c8d-8ac5-72f27a6a1801 partition=0 offset=5 COMPLETED 16.0
+Offset committed
+Consumed a13ffd54-7538-430b-a2e1-d7927d2fa569 partition=0 offset=6 COMPLETED 17.0
+Offset committed
+Consumed d128ea45-dc29-47ea-914f-95420641dfa9 partition=1 offset=6 COMPLETED 18.0
+Offset committed
+Consumed f2d806eb-4842-4e55-936f-e5906710e955 partition=1 offset=7 COMPLETED 19.0
+Offset committed
+Consumed cfbab155-f153-4340-9024-f5e10acada71 partition=0 offset=7 COMPLETED 20.0
+Offset committed
+50051 revoked [calc-tasks-0, calc-tasks-1]
+50051 assigned [calc-tasks-0, calc-tasks-1, calc-tasks-2]
+Consumed e8f5b5e3-7478-4ac9-93b6-7a1df60e9e6a partition=0 offset=8 COMPLETED -20.5
+Offset committed
+50051 revoked [calc-tasks-0, calc-tasks-1, calc-tasks-2]

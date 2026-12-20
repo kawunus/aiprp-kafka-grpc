@@ -1,0 +1,38 @@
+\newpage
+\thispagestyle{plain}
+\setcounter{page}{2}
+
+% Зачем: чтобы не было большого вертикального отступа сверху.
+\setlength{\cftbeforetoctitleskip}{-2.9em}
+
+% Зачем: Содержание пишется полужирным шрифтом, по центру всеми заглавными буквами
+% Почему: Пункт 2.2.7 Требований по оформлению пояснительной записки.
+\renewcommand \contentsname {\centerline{\bfseries\normalsize{\MakeUppercase{Содержание}}}}
+
+% Зачем: точки в содержании гуще и почти дотягиваются до номера страницы,
+% номер прижат к правому полю, между точками и номером — небольшой зазор.
+\makeatletter
+\renewcommand{\@dotsep}{0.5}
+\renewcommand{\@tocrmarg}{0.45em plus1fil}
+\def\@dottedtocline#1#2#3#4#5{%
+  \ifnum #1>\c@tocdepth \else
+    \vskip \z@ \@plus.2\p@
+    {\leftskip #2\relax \rightskip \@tocrmarg \parfillskip -\rightskip
+     \parindent #2\relax\@afterindenttrue
+     \interlinepenalty\@M
+     \leavevmode
+     \@tempdima #3\relax
+     \advance\leftskip \@tempdima \null\nobreak\hskip -\leftskip
+     {#4}\nobreak
+     \leaders\hbox{$\m@th\mkern \@dotsep mu\hbox{.}\mkern \@dotsep mu$}\hfill
+     \nobreak\hspace{0.25em}\normalfont\normalcolor #5%
+     \par}%
+  \fi}
+\makeatother
+
+% Зачем: Не захламлять основной файл
+{
+\normalsize\selectfont
+\tableofcontents
+\newpage
+}

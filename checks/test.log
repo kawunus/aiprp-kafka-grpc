@@ -1,0 +1,30 @@
+POST /api/tasks {"expression":"2+4*7"}
+HTTP 202 {"status":"ACCEPTED","offset":10,"partition":0,"id":"4a1f3268-1d3c-42ff-aa08-8d3fb40e0418"}
+gRPC GetResult 4a1f3268-1d3c-42ff-aa08-8d3fb40e0418 partition=0 offset=10
+COMPLETED  2+4*7 => 30.0
+
+POST /api/tasks {"expression":"20/4+3*2-1"}
+HTTP 202 {"status":"ACCEPTED","offset":8,"partition":1,"id":"f31edfb5-0c6e-4581-bfac-b3aacea73496"}
+gRPC GetResult f31edfb5-0c6e-4581-bfac-b3aacea73496 partition=1 offset=8
+COMPLETED  20/4+3*2-1 => 10.0
+
+POST /api/tasks {"expression":"10/0"}
+HTTP 202 {"status":"ACCEPTED","offset":11,"partition":0,"id":"1e4eba62-ca44-492b-bfdb-9ff49851499d"}
+gRPC GetResult 1e4eba62-ca44-492b-bfdb-9ff49851499d partition=0 offset=11
+ERROR  10/0 => Division by zero
+
+POST /api/tasks {"expression":"3+"}
+HTTP 202 {"status":"ACCEPTED","offset":9,"partition":2,"id":"3c8f6d15-bff7-46ed-bc6e-215f908211e2"}
+gRPC GetResult 3c8f6d15-bff7-46ed-bc6e-215f908211e2 partition=2 offset=9
+ERROR  3+ => Expected number at 2
+
+POST /api/tasks {"expression":"7*-3+0,5"}
+HTTP 202 {"status":"ACCEPTED","offset":12,"partition":0,"id":"df814984-d658-487e-8118-027d35f1ab13"}
+gRPC GetResult df814984-d658-487e-8118-027d35f1ab13 partition=0 offset=12
+COMPLETED  7*-3+0,5 => -20.5
+
+POST /api/tasks {"expression":"0.1+0.2"}
+HTTP 202 {"status":"ACCEPTED","offset":10,"partition":2,"id":"0da65039-aaa2-45e1-b050-8eb4cd004ebe"}
+gRPC GetResult 0da65039-aaa2-45e1-b050-8eb4cd004ebe partition=2 offset=10
+COMPLETED  0.1+0.2 => 0.3
+PASS

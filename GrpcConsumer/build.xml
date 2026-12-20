@@ -1,0 +1,31 @@
+<project name="GrpcConsumer" default="default" basedir=".">
+  <property file="nbproject/private/config.properties"/>
+  <property file="nbproject/private/configs/${config}.properties"/>
+  <property file="nbproject/configs/${config}.properties"/>
+  <property file="nbproject/private/private.properties"/>
+  <property file="nbproject/project.properties"/>
+  <property name="application.args" value=""/>
+  <target name="clean"><delete dir="build"/><delete dir="dist"/></target>
+  <target name="compile">
+    <mkdir dir="${build.classes.dir}"/>
+    <javac srcdir="src" destdir="${build.classes.dir}" release="17" encoding="UTF-8"
+           includeantruntime="false" classpath="${javac.classpath}"/>
+  </target>
+  <target name="jar" depends="compile">
+    <mkdir dir="dist"/>
+    <manifestclasspath property="deps" jarfile="${dist.jar}">
+      <classpath path="${javac.classpath}"/>
+    </manifestclasspath>
+    <jar destfile="${dist.jar}" basedir="${build.classes.dir}">
+      <manifest><attribute name="Main-Class" value="${main.class}"/>
+        <attribute name="Class-Path" value="${deps}"/></manifest>
+    </jar>
+  </target>
+  <target name="default" depends="jar"/>
+  <target name="run" depends="compile">
+    <java classname="${main.class}" fork="true" failonerror="true" classpath="${run.classpath}">
+      <arg line="${application.args}"/>
+    </java>
+  </target>
+  <target name="run-single" depends="run"/>
+</project>

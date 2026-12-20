@@ -1,0 +1,6 @@
+RestProducer J2SEProject[RestProducer]
+provider org.netbeans.spi.project.ui.support.UILookupMergerSupport$ProjectProblemsProviderImpl@7c8df052 count=0
+GrpcConsumer J2SEProject[GrpcConsumer]
+provider org.netbeans.spi.project.ui.support.UILookupMergerSupport$ProjectProblemsProviderImpl@67bcff40 count=0
+DemoClient J2SEProject[DemoClient]
+provider org.netbeans.spi.project.ui.support.UILookupMergerSupport$ProjectProblemsProviderImpl@3276d7e6 count=0
