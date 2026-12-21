@@ -9,7 +9,9 @@ import java.util.concurrent.TimeUnit;
 
 public final class DemoClient {
     public static void main(String[] args) throws Exception {
-        var channel = ManagedChannelBuilder.forAddress("127.0.0.1",50051).usePlaintext().build();
+        String restHost = System.getenv().getOrDefault("REST_HOST", "172.20.10.2");
+        String grpcHost = System.getenv().getOrDefault("GRPC_HOST", "172.20.10.7");
+        var channel = ManagedChannelBuilder.forAddress(grpcHost,50051).usePlaintext().build();
         try {
             var stub = CalculatorGrpc.newBlockingStub(channel);
             if (args.length == 2 && args[0].equals("--id")) {
@@ -22,7 +24,7 @@ public final class DemoClient {
                 var data = new JsonObject();
                 data.addProperty("expression",expression);
                 System.out.println("POST /api/tasks " + data);
-                var req = HttpRequest.newBuilder(URI.create("http://127.0.0.1:8080/api/tasks"))
+                var req = HttpRequest.newBuilder(URI.create("http://" + restHost + ":8080/api/tasks"))
                     .header("Content-Type","application/json").timeout(Duration.ofSeconds(18))
                     .POST(HttpRequest.BodyPublishers.ofString(data.toString())).build();
                 var reply = http.send(req,HttpResponse.BodyHandlers.ofString());

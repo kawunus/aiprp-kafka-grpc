@@ -58,7 +58,8 @@ public final class GrpcConsumer extends CalculatorGrpc.CalculatorImplBase {
         int port = args.length == 0 ? 50051 : Integer.parseInt(args[0]);
         Files.createDirectories(DIR);
         Properties p = new Properties();
-        p.put("bootstrap.servers","127.0.0.1:9092");
+        String kafkaHost = System.getenv().getOrDefault("KAFKA_HOST", "172.20.10.6");
+        p.put("bootstrap.servers", kafkaHost + ":9092");
         p.put("group.id","calc-group");
         p.put("client.id","consumer-" + port);
         p.put("enable.auto.commit","false");
@@ -66,9 +67,9 @@ public final class GrpcConsumer extends CalculatorGrpc.CalculatorImplBase {
         p.put("key.deserializer",StringDeserializer.class.getName());
         p.put("value.deserializer",StringDeserializer.class.getName());
         p.put("session.timeout.ms","10000");
-        var server = NettyServerBuilder.forAddress(new InetSocketAddress("127.0.0.1",port))
+        var server = NettyServerBuilder.forAddress(new InetSocketAddress("0.0.0.0",port))
             .addService(new GrpcConsumer()).build().start();
-        System.out.println("gRPC 127.0.0.1:" + port);
+        System.out.println("gRPC 0.0.0.0:" + port);
         try (var consumer = new KafkaConsumer<String,String>(p)) {
             Thread main = Thread.currentThread();
             Runtime.getRuntime().addShutdownHook(new Thread(() -> {

@@ -16,7 +16,8 @@ public final class RestProducer {
 
     public static void main(String[] args) throws Exception {
         Properties p = new Properties();
-        p.put("bootstrap.servers", "127.0.0.1:9092");
+        String kafkaHost = System.getenv().getOrDefault("KAFKA_HOST", "172.20.10.6");
+        p.put("bootstrap.servers", kafkaHost + ":9092");
         p.put("key.serializer", StringSerializer.class.getName());
         p.put("value.serializer", StringSerializer.class.getName());
         p.put("acks", "all");
@@ -24,7 +25,7 @@ public final class RestProducer {
         p.put("max.block.ms", "5000");
         p.put("request.timeout.ms", "3000");
         p.put("delivery.timeout.ms", "8000");
-        var http = HttpServer.create(new InetSocketAddress("127.0.0.1", 8080), 0);
+        var http = HttpServer.create(new InetSocketAddress("0.0.0.0", 8080), 0);
         var producer = new KafkaProducer<String,String>(p);
         http.createContext("/api/tasks", x -> {
             try (x) { handle(x, producer); }
@@ -37,7 +38,7 @@ public final class RestProducer {
             producer.close();
         }));
         http.start();
-        System.out.println("REST POST http://127.0.0.1:8080/api/tasks");
+        System.out.println("REST POST http://172.20.10.2:8080/api/tasks");
     }
 
     private static void handle(HttpExchange x, KafkaProducer<String,String> producer) throws IOException {
